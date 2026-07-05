@@ -1,0 +1,23 @@
+package com.qst.medical.handler.security;
+
+import org.springframework.stereotype.Component;
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qst.medical.util.Msg;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.AuthenticationEntryPoint;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+@Component
+//未登录处理器
+public class CustomizeAuthenticationEntryPoint implements AuthenticationEntryPoint {
+    @Override
+    public void commence(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, AuthenticationException e) throws IOException, ServletException {
+        httpServletResponse.setContentType("text/json;charset=utf-8");
+        httpServletResponse.getWriter().write(new ObjectMapper().writeValueAsString(Msg.fail().mess("未登录或登录失败").code(10006)));
+    }
+}

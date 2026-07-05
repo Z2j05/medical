@@ -1,4 +1,4 @@
-package domain.superdomain;
+package com.qst.medical.domain.superdomain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -12,6 +12,9 @@ public class SuperDomain implements Serializable {
     private Integer size = Integer.MAX_VALUE;//每页记录数，默认最大值
     @JsonIgnore
     private String keyword;//搜索关键词
+
+    public SuperDomain() {
+    }
 
     public Long getTotal() {
         return total;
