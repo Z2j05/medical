@@ -1,6 +1,6 @@
 package domain;
 
-import com.qst.medical.domain.superdomain.SuperDomain;
+import domain.superdomain.SuperDomain;
 import org.hibernate.validator.constraints.Length;
 import org.hibernate.validator.constraints.Range;
 

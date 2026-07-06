@@ -1,4 +1,9 @@
-package com.qst.medical.domain.superdomain;
+package domain;
+
+import domain.superdomain.SuperDomain;
+
+import java.util.Date;
+
 
 public class Account extends SuperDomain {
     private Long id;
@@ -6,8 +11,8 @@ public class Account extends SuperDomain {
     private String pwd;
     private String phoneNumber;
     private String utype;//用户类型//admin管理员,doctor医生,patient患者
-    private String updatetime;//更新时间
-    private String createtime;//创建时间
+    private Date updatetime;//更新时间
+    private Date createtime;//创建时间
     private String realname;//真实姓名
 
 
@@ -51,19 +56,19 @@ public class Account extends SuperDomain {
         this.utype = utype;
     }
 
-    public String getUpdatetime() {
+    public Date getUpdatetime() {
         return updatetime;
     }
 
-    public void setUpdatetime(String updatetime) {
+    public void setUpdatetime(Date updatetime) {
         this.updatetime = updatetime;
     }
 
-    public String getCreatetime() {
+    public Date getCreatetime() {
         return createtime;
     }
 
-    public void setCreatetime(String createtime) {
+    public void setCreatetime(Date createtime) {
         this.createtime = createtime;
     }
 

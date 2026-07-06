@@ -9,10 +9,8 @@ import com.qst.medical.service.DoctorService;
 import com.qst.medical.util.Msg;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -35,5 +33,31 @@ public class DoctorController {
     public Msg getLevelAndType() {
         Msg levelAndType = doctorService.getLevelAndType();
         return levelAndType;
+    }
+
+
+    //实现医师添加、修改、删除以及重置密码接口
+    @RolesAllowed({"1","2"})
+    @PostMapping(value = " ")
+    public Msg saveDoctor(@RequestBody @Validated DoctorParam param) {
+        return doctorService.saveDoctor(param);
+    }
+
+    @RolesAllowed({"1"})
+    @PutMapping("/{id}")
+    public Msg updateDoctor(@PathVariable("id") Long id, @RequestBody DoctorParam param) {
+        return doctorService.updateDoctor(id, param);
+    }
+
+    @RolesAllowed({"1"})
+    @DeleteMapping("/delete/{id}")
+    public Msg deleteDoctor(@PathVariable("id") Long id) {
+        return doctorService.deleteDoctorById(id);
+    }
+
+    @RolesAllowed({"1"})
+    @PutMapping("/reset/{id}")
+    public Msg resetPwd(@PathVariable Long id) {
+        return doctorService.resetPwd(id);
     }
 }

@@ -1,6 +1,6 @@
 package domain;
 
-import com.qst.medical.domain.superdomain.SuperDomain;
+import domain.superdomain.SuperDomain;
 //医生级别实体类DoctorLevel
 public class DoctorLevel extends SuperDomain {
     private Long id;//级别id
