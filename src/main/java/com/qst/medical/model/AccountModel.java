@@ -1,6 +1,6 @@
 package com.qst.medical.model;
 
-import domain.Account;
+import com.qst.medical.domain.Account;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 

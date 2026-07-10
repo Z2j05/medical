@@ -1,6 +1,6 @@
-package domain;
+package com.qst.medical.domain;
 
-import domain.superdomain.SuperDomain;
+import com.qst.medical.domain.superdomain.SuperDomain;
 
 import java.util.Date;
 

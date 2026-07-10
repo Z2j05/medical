@@ -1,4 +1,4 @@
-package domain.superdomain;
+package com.qst.medical.domain.superdomain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 

@@ -1,6 +1,6 @@
-package domain;
+package com.qst.medical.domain;
 
-import domain.superdomain.SuperDomain;
+import com.qst.medical.domain.superdomain.SuperDomain;
 //诊治类型实体类TreatType
 public class TreatType extends SuperDomain {
     private Long id;//诊治类型id
