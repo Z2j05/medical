@@ -20,4 +20,26 @@
     <select id="getCompanyById" resultType="com.qst.medical.domain.DrugCompany">
         select * from drugcompany where company_id = #{id} limit 1
     </select>
+    <!--添加一个医药公司-->
+    <insert id="saveCompany" parameterType="com.qst.medical.entity.DrugCompanyEntity">
+        <selectKey resultType="java.lang.Long" order="AFTER" keyProperty="total">
+            select COUNT(*) from drugcompany
+        </selectKey>
+        insert into drugcompany (company_name,company_phone,updatetime,createtime)
+        values (#{companyName},#{companyPhone},#{updatetime},#{createtime})
+    </insert>
+
+
+    <!--根据id删除一个医药公司-->
+    <delete id="deleteCompanyById">
+        delete from drugcompany where company_id = #{id}
+    </delete>
+
+
+    <!--根据id更新一个医药公司-->
+    <update id="updateCompanyById">
+        update drugcompany set company_name = #{companyName},company_phone = #{companyPhone},updatetime = #{updatetime}
+        where company_id = #{companyId}
+    </update>
+
 </mapper>
